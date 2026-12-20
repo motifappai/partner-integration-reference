@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, motif-public-ci]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
