@@ -9,7 +9,7 @@ services:
       - '127.0.0.1:5673:5672'
       - '127.0.0.1:15673:15672'
     healthcheck:
-      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      test: ['CMD', 'bash', '-ec', 'true > /dev/tcp/127.0.0.1/5672 && true > /dev/tcp/127.0.0.1/15672']
       interval: 3s
       timeout: 5s
       retries: 30
@@ -22,7 +22,7 @@ services:
       - '127.0.0.1:5674:5672'
       - '127.0.0.1:15674:15672'
     healthcheck:
-      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      test: ['CMD', 'bash', '-ec', 'true > /dev/tcp/127.0.0.1/5672 && true > /dev/tcp/127.0.0.1/15672']
       interval: 3s
       timeout: 5s
       retries: 30
